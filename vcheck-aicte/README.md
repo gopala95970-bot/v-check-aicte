@@ -138,10 +138,21 @@ identically on stage. Administrators can change the verification provider, uploa
 
 ## Putting it online
 
-GitHub Pages **cannot** host this (it only serves static files; V-Check needs its Python server and database). Use GitHub for the code and a host that runs containers:
+GitHub Pages **cannot** host this application because V-Check needs its Python API server and database. The project is already hosted in the public repository [gopala95970-bot/v-check-aicte](https://github.com/gopala95970-bot/v-check-aicte).
 
-1. Create a GitHub repository and push this folder (`git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push`). The included workflow runs the tests on every push.
-2. **Render (free)**: render.com → *New* → *Blueprint* → choose the repository. `render.yaml` and the `Dockerfile` do the rest; you get a public `https://….onrender.com` link. Alternatives: Railway, Fly.io, or Hugging Face Spaces (Docker).
-3. **Or, no hosting account:** open the repository in a GitHub Codespace, run `cd backend && python -m vcheck_api`, and make forwarded port 8000 public.
+### Render demo deployment (free)
 
-Before sharing a public link: the demo passwords are public and the data is synthetic, so anyone can sign in. That is acceptable for a demo only. Keep `JWT_SECRET` set (the blueprint generates one), do not upload real documents, and note that free hosts have ephemeral disks: the demo data is rebuilt on each restart and free instances sleep when idle, so open the link once before presenting. The Dockerfile and Render blueprint were written but **not built or deployed** in my environment.
+1. Open the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**, and connect the GitHub repository `gopala95970-bot/v-check-aicte` on branch `main`.
+2. Render will detect the repository-root `render.yaml`. Review the proposed `vcheck-aicte` Docker web service and deploy the Blueprint.
+3. Render builds the container using `vcheck-aicte/Dockerfile`, generates `JWT_SECRET`, enables the six synthetic demo scenarios, and assigns a public `https://….onrender.com` URL after a successful deploy.
+4. Open the deployed URL and verify `/api/v1/health` returns `{"status":"ok","service":"vcheck-api"}`.
+
+The repository-root GitHub Actions workflow runs the engine, API, and Chromium browser test suites on pushes and pull requests.
+
+### Demo-only safety and free-tier limitations
+
+The demo accounts and passwords are intentionally public, and the seeded records are synthetic. Anyone who visits the public demo can sign in, including with the demonstration administrator account. **Do not upload real institutional, personal, or confidential documents, and do not use this deployment for production decisions.**
+
+Render's free web services spin down after 15 minutes without inbound traffic. Their local filesystem is ephemeral: SQLite records and uploaded files are lost on spin-down, restart, or redeploy. The synthetic demo data is seeded again on startup. The free plan is suitable for a portfolio demonstration, not a persistent production service. See [Render's free-instance limitations](https://render.com/docs/free).
+
+The Dockerfile and Blueprint are committed, but deployment is not complete until Render reports a successful build and provides the live URL.
