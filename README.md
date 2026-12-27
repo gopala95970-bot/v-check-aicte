@@ -4,14 +4,11 @@
 <p align="center"><strong>Explainable document validation & compliance review assistant</strong></p>
 <p align="center">Verify smarter. Review faster. Decide responsibly.</p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python">
-<img src="https://img.shields.io/badge/Tests-202_reported-success" alt="Tests">
-<img src="https://img.shields.io/badge/Validation_rules-34-orange" alt="Rules">
-<img src="https://img.shields.io/badge/Deployment-Docker%20%2B%20Render-purple" alt="Deployment">
-</p>
-
-<p align="center"><img src="https://img.shields.io/badge/Status-Under_Development-yellow" alt="Under development"></p>
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Tests: 202 reported](https://img.shields.io/badge/Tests-202%20reported-brightgreen.svg)](vcheck-aicte/TESTING_AND_EVALUATION.md)
+[![Rules: 34](https://img.shields.io/badge/Rules-34-orange.svg)](vcheck-aicte/backend/rules/demo_ruleset_v1.json)
+[![Deployment: Docker and Render](https://img.shields.io/badge/Deployment-Docker%20%7C%20Render-blueviolet.svg)](render.yaml)
+[![Status: Under development](https://img.shields.io/badge/Status-Under%20development-yellow.svg)](#development-status)
 
 **An independent Smart India Hackathon demonstration prototype for evidence-driven institutional document review.**
 
