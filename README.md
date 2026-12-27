@@ -1,10 +1,15 @@
-# V-Check AICTE
-### Explainable document validation & compliance review assistant
+<p align="center"><img src="docs/assets/vcheck-banner.svg" width="100%" alt="V-Check AICTE – intelligent document validation"></p>
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-202_reported-success)](vcheck-aicte/TESTING_AND_EVALUATION.md)
-[![Rules](https://img.shields.io/badge/Validation_rules-34-orange)](vcheck-aicte/backend/rules/demo_ruleset_v1.json)
-[![Deployment](https://img.shields.io/badge/Deployment-Docker%20%2B%20Render-purple)](render.yaml)
+<h1 align="center">V-Check AICTE</h1>
+<p align="center"><strong>Explainable document validation & compliance review assistant</strong></p>
+<p align="center">Verify smarter. Review faster. Decide responsibly.</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3.11%2B-blue" alt="Python">
+<img src="https://img.shields.io/badge/Tests-202_reported-success" alt="Tests">
+<img src="https://img.shields.io/badge/Validation_rules-34-orange" alt="Rules">
+<img src="https://img.shields.io/badge/Deployment-Docker%20%2B%20Render-purple" alt="Deployment">
+</p>
 
 **An independent Smart India Hackathon demonstration prototype for evidence-driven institutional document review.**
 
@@ -16,20 +21,7 @@ Institutional application review requires checking multiple documents, comparing
 
 V-Check explores how deterministic validation rules, document extraction and human review can make this process more transparent.
 
-## Core capabilities
-
-| Capability | Description |
-|---|---|
-| Document processing | File checks, PDF text extraction and OCR |
-| Explainable findings | Rule IDs, evidence, source page and line |
-| Cross-document validation | Compare application and document values |
-| Duplicate signals | Identify potential reuse for human review |
-| Review workflow | Applicant, reviewer and administrator roles |
-| Audit trail | Record review actions and blocked transitions |
-| Rules management | Versioned rules with historical traceability |
-| Analytics | Application and validation summaries |
-
-## Architecture
+## System architecture
 
 ```mermaid
 flowchart TD
@@ -46,22 +38,56 @@ flowchart TD
  C --> L[Audit trail]
 ```
 
+## Document verification workflow
+
+```mermaid
+flowchart TD
+ A[Submit synthetic application] --> B[Validate document format]
+ B --> C{Supported document?}
+ C -- No --> D[Report unsupported input]
+ C -- Yes --> E[Extract text and fields]
+ E --> F[Evaluate versioned rules]
+ F --> G{Findings?}
+ G -- No --> H[No findings reported]
+ G -- Yes --> I[Warnings and evidence]
+ H --> J[Human review]
+ I --> J
+ J --> K[Record review action]
+```
+
+## Core capabilities
+
+| Capability | Description |
+|---|---|
+| Document processing | File checks, PDF text extraction and OCR |
+| Explainable findings | Rule IDs, evidence, source page and line |
+| Cross-document validation | Compare application and document values |
+| Duplicate signals | Identify potential reuse for human review |
+| Review workflow | Applicant, reviewer and administrator roles |
+| Audit trail | Record review actions and blocked transitions |
+| Rules management | Versioned rules with historical traceability |
+| Analytics | Application and validation summaries |
+
 ## Technology stack
 
-- **Backend:** Python, standard-library WSGI
-- **Frontend:** HTML, CSS, JavaScript ES modules
-- **Database:** SQLite
-- **Documents:** Tesseract OCR, PDF processing
-- **Security:** scrypt password hashing, JWT authentication, RBAC
-- **Testing:** unittest, Playwright
-- **Deployment:** Docker, Render, GitHub Actions
+| Layer | Technology |
+|---|---|
+| Backend | Python, standard-library WSGI |
+| Frontend | HTML, CSS, JavaScript ES modules |
+| Database | SQLite |
+| Documents | Tesseract OCR, PDF processing |
+| Security | scrypt password hashing, JWT authentication, RBAC |
+| Testing | unittest, Playwright |
+| Deployment | Docker, Render, GitHub Actions |
 
 ## Project structure
 
 ```text
 v-check-aicte/
+├── README.md
 ├── render.yaml
 ├── .github/workflows/
+├── docs/assets/vcheck-banner.svg
 └── vcheck-aicte/
     ├── backend/
     │   ├── vcheck/          # Validation engine
@@ -111,10 +137,13 @@ Tesseract is required for scanned documents and images. Text-based synthetic dem
 
 The existing project documentation reports:
 
-- 112 validation-engine tests
-- 59 API tests
-- 31 Chromium browser tests
-- 43 synthetic evaluation scenarios
+| Test suite | Reported count |
+|---|---:|
+| Validation engine | 112 |
+| API | 59 |
+| Chromium browser | 31 |
+| **Total** | **202** |
+| Synthetic evaluation scenarios | 43 |
 
 ```bash
 cd backend
@@ -150,4 +179,4 @@ V-Check supports human review; it does not replace an authorised reviewer. Rules
 
 ---
 
-**Built for transparent, evidence-driven review — not automated approval.**
+<p align="center"><strong>Built for transparent, evidence-driven review — not automated approval.</strong></p>
