@@ -1,4 +1,4 @@
-![V-Check AICTE – intelligent document validation](https://raw.githubusercontent.com/gopala95970-bot/v-check-aicte/main/docs/assets/vcheck-banner.svg)
+![V-Check AICTE – intelligent document validation](https://raw.githubusercontent.com/gopala95970-bot/v-check-aicte/main/docs/assets/vcheck-banner-v2.svg)
 
 <h1 align="center">V-Check AICTE</h1>
 <p align="center"><strong>Explainable document validation & compliance review assistant</strong></p>
@@ -8,6 +8,7 @@
 [![Tests: 202 reported](https://img.shields.io/badge/Tests-202%20reported-brightgreen.svg)](vcheck-aicte/TESTING_AND_EVALUATION.md)
 [![Rules: 34](https://img.shields.io/badge/Rules-34-orange.svg)](vcheck-aicte/backend/rules/demo_ruleset_v1.json)
 [![Deployment: Docker and Render](https://img.shields.io/badge/Deployment-Docker%20%7C%20Render-blueviolet.svg)](render.yaml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7)](https://vcheck-aicte-kknp.onrender.com/)
 [![Status: Under development](https://img.shields.io/badge/Status-Under%20development-yellow.svg)](#development-status)
 
 **An independent Smart India Hackathon demonstration prototype for evidence-driven institutional document review.**
@@ -21,6 +22,12 @@
 Institutional application review requires checking multiple documents, comparing extracted information, identifying inconsistencies and maintaining a traceable review history. Manual review can be time-consuming and difficult to reproduce.
 
 V-Check explores how deterministic validation rules, document extraction and human review can make this process more transparent.
+
+## Live Demo & Project Output
+
+**[Open the live V-Check AICTE prototype](https://vcheck-aicte-kknp.onrender.com/)**
+
+The Render-hosted landing page demonstrates an illustrative institution identifier mismatch, including severity, source evidence and recommended reviewer action. Use synthetic data only.
 
 ## System architecture
 
@@ -181,11 +188,11 @@ These are repository-reported results; see [testing and evaluation](vcheck-aicte
 
 - Prototype document validation, API and frontend components are present.
 - Further integration testing, OCR reliability improvements and production hardening are needed.
-- Live deployment and real-world institutional validation are not verified.
+- The Render landing page is publicly accessible. End-to-end verification and real-world institutional validation have not been independently verified.
 
 ## Deployment
 
-The repository includes a Dockerfile and Render Blueprint. A live deployment is not assumed.
+The repository includes a Dockerfile and Render Blueprint. The landing page is deployed on [Render](https://vcheck-aicte-kknp.onrender.com/).
 
 Free-tier hosting uses ephemeral storage. Do not upload real or confidential documents. See the [full setup and deployment guide](vcheck-aicte/README.md).
 
