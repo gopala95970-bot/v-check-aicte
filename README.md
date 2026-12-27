@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/vcheck-banner.svg" width="100%" alt="V-Check AICTE – intelligent document validation"></p>
+![V-Check AICTE – intelligent document validation](https://raw.githubusercontent.com/gopala95970-bot/v-check-aicte/main/docs/assets/vcheck-banner.svg)
 
 <h1 align="center">V-Check AICTE</h1>
 <p align="center"><strong>Explainable document validation & compliance review assistant</strong></p>
