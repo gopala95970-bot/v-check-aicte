@@ -11,8 +11,12 @@
 <img src="https://img.shields.io/badge/Deployment-Docker%20%2B%20Render-purple" alt="Deployment">
 </p>
 
+<p align="center"><img src="https://img.shields.io/badge/Status-Under_Development-yellow" alt="Under development"></p>
+
 **An independent Smart India Hackathon demonstration prototype for evidence-driven institutional document review.**
 
+> **Development status:** This project is still under active development. Features, validation rules and deployment may change. It is not production-ready.
+>
 > Not an official AICTE portal. No government integration, official authentication, or approval decisions are provided. Use synthetic data only.
 
 ## The problem
@@ -133,6 +137,26 @@ Tesseract is required for scanned documents and images. Text-based synthetic dem
 | Duplicate evidence | Reuse and mismatch signals |
 | Source unavailable | Manual review instead of false verification |
 
+## Example output
+
+The following is an **illustrative example**, not a captured runtime result. It demonstrates how a synthetic application review could be presented.
+
+| Check | Example finding |
+|---|---|
+| Required documents | Missing supporting document |
+| Institution details | Institution ID mismatch |
+| Expiry check | Document expired |
+| Review status | Human review required |
+
+```text
+Application: SYNTHETIC-001
+Validation: Completed with findings
+Decision: Pending human review
+Evidence: Document-level validation findings
+```
+
+A clean submission may return no findings; this does not constitute official approval.
+
 ## Testing and evaluation
 
 The existing project documentation reports:
@@ -155,6 +179,12 @@ python scripts/run_evaluation.py
 ```
 
 These are repository-reported results; see [testing and evaluation](vcheck-aicte/TESTING_AND_EVALUATION.md) for details.
+
+## Development status
+
+- Prototype document validation, API and frontend components are present.
+- Further integration testing, OCR reliability improvements and production hardening are needed.
+- Live deployment and real-world institutional validation are not verified.
 
 ## Deployment
 
